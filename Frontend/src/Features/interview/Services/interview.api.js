@@ -1,9 +1,4 @@
-import axios from "axios";
-
-const api = axios.create({
-    baseURL : "https://prepwise-k3rp.onrender.com",
-    withCredentials : true
-})
+import api from "../../../config/apiClient.js";
 
 export const generateInterviewReport = async ({resumeFile, jobDescription, selfDescription}) => {
     const formData = new FormData()
@@ -38,11 +33,3 @@ export const generateResumePdf = async ({interviewId}) => {
 
         return response.data
 }
-
-api.interceptors.request.use((config) => {
-    const token = localStorage.getItem('token')
-    if(token){
-        config.headers.Authorization = `Bearer ${token}`
-    }
-    return config
-})

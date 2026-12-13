@@ -11,8 +11,8 @@ node_modules
 Build
 dist
 dist-ssr
+Build
 *.local
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

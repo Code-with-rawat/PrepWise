@@ -10,13 +10,15 @@ export default function Register() {
      const Navigate = useNavigate();
   const handleSubmit = async(e) => {
     e.preventDefault();
-    await handleRegister({
+    const res = await handleRegister({
         username,
         email,
         password
     });
 
-    Navigate("/login");
+    if (res?.user) {
+      Navigate("/login");
+    }
 
   };
   return (
