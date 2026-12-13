@@ -1,7 +1,7 @@
 import api from "../../../config/apiClient.js";
 
 export const register = async ({ username, email, password }) => {
-  const response = await api.post("api/auth/register", {
+  const response = await api.post("/api/auth/register", {
     username,
     email,
     password,
@@ -10,7 +10,7 @@ export const register = async ({ username, email, password }) => {
 };
 
 export const login = async ({ email, password }) => {
-  const response = await api.post("api/auth/login", {
+  const response = await api.post("/api/auth/login", {
     email,
     password,
   });
@@ -18,11 +18,11 @@ export const login = async ({ email, password }) => {
 };
 
 export const logout = async () => {
-  const response = await api.post("api/auth/logout");
+  const response = await api.post("/api/auth/logout");
   return response.data;
 };
 
 export const getMe = async () => {
-  const response = await api.get("api/auth/get-me");
+  const response = await api.get("/api/auth/get-me");
   return response.data;
 };
