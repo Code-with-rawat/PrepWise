@@ -12,6 +12,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@azure/identity": "^4.14.1",
+    "@azure/keyvault-secrets": "^4.12.0",
     "@google/genai": "^2.9.0",
     "axios": "^1.18.1",
     "bcryptjs": "^3.0.3",

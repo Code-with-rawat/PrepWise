@@ -2,13 +2,24 @@
 const dotenv = require('dotenv');
 dotenv.config();
 
-const app = require('./src/app.js');
-const connection = require('./src/config/database.js');
-
-const PORT = process.env.PORT || 3000;
 
 const startServer = async () => {
     try {
+
+        //  secrets loading for local development environment
+
+        if (process.env.NODE_ENV === "development") {
+            const loadKeyVaultSecrets = require("./src/config/keyVault.js");
+            await loadKeyVaultSecrets();
+        }
+
+
+
+        const app = require('./src/app.js');
+        const connection = require('./src/config/database.js');
+
+        const PORT = process.env.PORT || 3000;
+
         // Connect to MongoDB first
         await connection();
 
@@ -22,5 +33,7 @@ const startServer = async () => {
         process.exit(1);
     }
 };
+
+
 
 startServer();

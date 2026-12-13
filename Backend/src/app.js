@@ -5,10 +5,10 @@ const cookieParser = require('cookie-parser');
 const cors = require('cors');
 const app = express();
 
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://prepwise-ai-zjlx.onrender.com",
-];
+const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:5173,https://prepwise-ai-zjlx.onrender.com")
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 app.use(
   cors({
@@ -23,21 +23,18 @@ app.use(
   })
 );
 
-//Use for Testing the Backend
+app.use(express.json());
+app.use(cookieParser());
 
-app.use('/', (req, res) => {
+app.get('/health', (req, res) => {
   res.status(200).json({
     success: true,
     message: "Backend deploy suucessfully",
     environment: process.env.NODE_ENV
-
   });
 });
 
-app.use(express.json());
-app.use(cookieParser());
-//  Use auth routes for all /api/auth endpoints 
 app.use('/api/auth', authRoutes);
-app.use('/api/interview', interviewRoutes); // Use interview routes for all /api/interview endpoints
+app.use('/api/interview', interviewRoutes);
 
 module.exports = app;

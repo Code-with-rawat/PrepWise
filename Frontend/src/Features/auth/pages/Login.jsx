@@ -18,7 +18,9 @@ export default function Login() {
         password
     });
 
-    navigate("/")
+    if (res?.user) {
+        navigate("/");
+    }
      
     }
 
@@ -55,4 +57,3 @@ export default function Login() {
     </main>
   )
 }
-
